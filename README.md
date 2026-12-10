@@ -40,43 +40,32 @@ taslak: false      # true ise yayımlanmaz
 Metin buraya. **Kalın**, [bağlantı](https://...), listeler kullanılabilir.
 ```
 
-## Ücretsiz yayınlama: Cloudflare Pages (önerilen)
+## Yayın (kurulu)
 
-Cloudflare Pages ücretsizdir, trafik sınırı yoktur, HTTPS'yi otomatik açar ve çerezsiz ziyaretçi istatistiği
-(Web Analytics) sunar. Proje önerisindeki "en az 1.000 ziyaretçi" hedefini raporlamak için bu sayılar kullanılabilir.
+- **Canlı site:** <https://steamtechlab.com> (`www` otomatik yönlenir, HTTPS zorunlu)
+- **Kod deposu:** <https://github.com/yildirimyakup/steamtechlab>
+- **Barındırma:** GitHub Pages (ücretsiz). `main` dalına her `git push` sonrası `.github/workflows/deploy.yml`
+  siteyi 1–2 dakikada yeniden derleyip yayınlar. Durum: depo → **Actions** sekmesi.
+- **Alan adı ve DNS:** Cloudflare (steamtechlab.com). Kayıtlar: kök alan adı için GitHub Pages'in 4 A kaydı
+  (185.199.108–111.153), `www` için `yildirimyakup.github.io` CNAME. Kayıtlar **DNS only** (gri bulut) kalmalı;
+  turuncuya (proxy) çevrilirse GitHub'ın HTTPS sertifikası yenilenemez.
+- `public/CNAME` dosyası silinmemeli.
 
-1. Bu `web` klasörünü bir GitHub deposuna yükleyin.
-2. <https://dash.cloudflare.com> → **Workers & Pages** → **Create** → **Pages** → **Connect to Git** → depoyu seçin.
-3. Build ayarları:
-   - Framework preset: **Astro**
-   - Build command: `npm run build`
-   - Build output directory: `dist`
-   - (Depo kökü `web` değilse) Root directory: `web`
-4. **Save and Deploy**. Site `https://<ad>.pages.dev` adresinde yayına girer. Bundan sonra GitHub'a gönderilen her
-   değişiklik siteyi otomatik günceller.
+Güncelleme akışı:
 
-### Alan adını bağlama
+```bash
+cd web
+npm run dev                      # değişikliği yerelde gör
+git add -A && git commit -m "Duyuru: ..." && git push   # yayına al
+```
 
-Pages projesi → **Custom domains** → **Set up a custom domain** → alan adını yazın.
+Dosyaları doğrudan GitHub web arayüzünden düzenleyip kaydetmek de yayını tetikler.
 
-- Alan adının DNS'i Cloudflare'deyse kayıt otomatik eklenir.
-- Başka bir firmadaysa (ör. bir Türk alan adı firması) Cloudflare'in gösterdiği **CNAME** kaydını
-  (`www` → `<ad>.pages.dev`) o firmanın DNS panelinden ekleyin. Kök alan adı (`ornek.org`) için en sorunsuz yol,
-  alan adının ad sunucularını Cloudflare'e taşımaktır (ücretsiz).
+### Ziyaretçi istatistiği (isteğe bağlı)
 
-Alan adı belli olunca şu iki yeri güncelleyin: `astro.config.mjs` → `site` ve `src/config/site.ts` → `url`
-(ayrıca `public/robots.txt` içindeki Sitemap satırı).
-
-### Ziyaretçi istatistiği
-
-Cloudflare → **Analytics & Logs → Web Analytics** → siteyi ekleyin, verilen belirteci (token)
-`src/config/site.ts` → `analitikToken` alanına yazın. Çerez kullanmaz, KVKK açısından uygundur.
-Kitapçık indirmeleri `/indir/...` sayfa görüntülemeleri olarak bu panelde sayılır.
-
-### Alternatif: GitHub Pages
-
-Depo → **Settings → Pages → Source: GitHub Actions** → "Astro" iş akışı şablonunu seçin. Alan adı için aynı
-sayfadan **Custom domain** girilir ve DNS'te `CNAME` kaydı `<kullanici>.github.io` adresine yönlendirilir.
+Cloudflare → **Analytics & Logs → Web Analytics → Add a site** → `steamtechlab.com`, "manual / JS snippet"
+seçeneğindeki `token` değerini `src/config/site.ts` → `analitikToken` alanına yazın. Çerez kullanmaz.
+Kitapçık indirmeleri `/indir/...` sayfa görüntülemeleri olarak sayılır.
 
 ## TÜBİTAK 4004 uyum kontrol listesi
 
