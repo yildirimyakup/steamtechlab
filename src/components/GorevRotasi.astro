@@ -1,0 +1,124 @@
+---
+import { iller } from '../data/paydaslar';
+/* Katılımcıların yolculuğunu gösteren stilize rota: 9 il → Düzce (3 gün) → Ankara (2 gün) */
+const duraklar = [
+  { ad: '9 İl', alt: 'Deprem bölgesindeki proje okulları', gun: 'Kalkış', renk: 'var(--violet)' },
+  { ad: 'Düzce', alt: '3B tasarım · Simülasyon · Model roket', gun: '1–3. gün', renk: 'var(--accent)' },
+  { ad: 'Ankara', alt: 'TÜRKSAT · Rasathane · Rover', gun: '4–5. gün', renk: 'var(--cyan)' },
+];
+---
+
+<div class="route">
+  <ol class="stops">
+    {
+      duraklar.map((d, i) => (
+        <li class="stop reveal" style={`--c:${d.renk};transition-delay:${i * 120}ms`}>
+          <span class="dot" />
+          <span class="gun">{d.gun}</span>
+          <strong>{d.ad}</strong>
+          <span class="alt">{d.alt}</span>
+        </li>
+      ))
+    }
+  </ol>
+  <ul class="iller" aria-label="Katılımcıların geleceği iller">
+    {iller.map((il) => <li>{il}</li>)}
+  </ul>
+</div>
+
+<style>
+  .stops {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    position: relative;
+  }
+  .stops::before {
+    content: '';
+    position: absolute;
+    top: 11px;
+    left: 16.6%;
+    right: 16.6%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--violet), var(--accent), var(--cyan));
+    opacity: 0.7;
+  }
+  .stop {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: 4px;
+    padding-inline: 8px;
+  }
+  .dot {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 3px solid var(--c);
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--c) 18%, transparent);
+    position: relative;
+    margin-bottom: 10px;
+  }
+  .gun {
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--c);
+    font-weight: 650;
+  }
+  strong {
+    font-family: var(--font-display);
+    font-size: clamp(1.3rem, 2.6vw, 1.8rem);
+  }
+  .alt {
+    color: var(--muted);
+    font-size: 0.92rem;
+    max-width: 24ch;
+  }
+  .iller {
+    list-style: none;
+    padding: 0;
+    margin: 36px 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+  .iller li {
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  @media (max-width: 640px) {
+    .stops {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+    .stops::before {
+      top: 12px;
+      bottom: 12px;
+      left: 11px;
+      right: auto;
+      width: 2px;
+      height: auto;
+      background: linear-gradient(180deg, var(--violet), var(--accent), var(--cyan));
+    }
+    .stop {
+      justify-items: start;
+      text-align: left;
+      grid-template-columns: 24px 1fr;
+      column-gap: 16px;
+      padding: 0;
+    }
+    .dot {
+      grid-row: 1 / span 3;
+      margin: 0;
+    }
+  }
+</style>

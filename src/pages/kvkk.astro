@@ -1,0 +1,71 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../config/site';
+const kurum = site.kurum.ad || '[Yürütücü kurum adı]';
+const eposta = site.iletisim.eposta || '[iletişim e-postası]';
+---
+
+<Base title="KVKK Aydınlatma Metni" description="Kişisel verilerin işlenmesine ilişkin aydınlatma metni.">
+  <PageHero eyebrow="Gizlilik" title="KVKK Aydınlatma Metni" />
+
+  <section class="section">
+    <div class="wrap">
+      <article class="prose">
+        <blockquote>
+          Bu metin bir şablondur. Yayımlamadan önce yürütücü kurumun hukuk birimi veya proje ekibindeki hukukçu
+          tarafından gözden geçirilmelidir.
+        </blockquote>
+
+        <p>
+          6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") uyarınca, {site.kisaAd} projesi kapsamında
+          kişisel verileriniz veri sorumlusu sıfatıyla <strong>{kurum}</strong> tarafından aşağıda açıklanan
+          çerçevede işlenmektedir.
+        </p>
+
+        <h2>İşlenen kişisel veriler</h2>
+        <ul>
+          <li>Kimlik ve iletişim bilgileri (ad-soyad, okul, sınıf, il, e-posta/telefon)</li>
+          <li>Başvuru formundaki yanıtlar ve motivasyon metinleri</li>
+          <li>Veli izin ve onam belgeleri; sağlık durumuna ilişkin veli beyanları (yalnızca güvenlik amacıyla)</li>
+          <li>Ölçme araçları, yansıtıcı günlükler ve görüşmelerden elde edilen yanıtlar</li>
+          <li>Etkinlikler sırasında çekilen fotoğraf ve video kayıtları (açık rıza ile)</li>
+        </ul>
+
+        <h2>İşleme amaçları</h2>
+        <ul>
+          <li>Katılımcı seçimi, organizasyon, ulaşım, konaklama ve güvenlik süreçlerinin yürütülmesi</li>
+          <li>Destek programına karşı raporlama yükümlülüklerinin yerine getirilmesi</li>
+          <li>Eğitimin etkisinin bilimsel olarak değerlendirilmesi (anonimleştirilmiş olarak)</li>
+          <li>Açık rıza verilmesi hâlinde projenin web sitesi ve sosyal medyada tanıtılması</li>
+        </ul>
+
+        <h2>Aktarım</h2>
+        <p>
+          Kişisel veriler; yalnızca yasal yükümlülükler ve destek programı raporlaması kapsamında ilgili kamu kurumlarıyla
+          ve programın yürütüldüğü paydaş kurumlarla, amaçla sınırlı olarak paylaşılır. Bilimsel yayınlarda kimlik
+          bilgisi yer almaz.
+        </p>
+
+        <h2>Fotoğraf ve videolar</h2>
+        <p>
+          18 yaşından küçük katılımcıların görüntüleri yalnızca veli açık rızası bulunması hâlinde yayımlanır. Rıza her
+          zaman geri alınabilir; bu durumda ilgili görseller makul süre içinde yayından kaldırılır.
+        </p>
+
+        <h2>Bu web sitesi</h2>
+        <p>
+          Bu site reklam veya izleme amaçlı çerez kullanmaz. Ziyaretçi sayıları, kişisel veri toplamayan ve çerez
+          kullanmayan bir analiz aracıyla toplu olarak ölçülebilir. Videolar, siz oynat düğmesine basana kadar
+          yüklenmez.
+        </p>
+
+        <h2>Haklarınız</h2>
+        <p>
+          KVKK'nın 11. maddesi kapsamındaki taleplerinizi <strong>{eposta}</strong> adresine iletebilirsiniz. Başvurular
+          en geç 30 gün içinde sonuçlandırılır.
+        </p>
+      </article>
+    </div>
+  </section>
+</Base>

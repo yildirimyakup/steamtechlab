@@ -1,0 +1,50 @@
+---
+/** Proje işareti: GEM döngüsünü simgeleyen yörünge halkası ve roket. */
+interface Props {
+  size?: number;
+  withText?: boolean;
+}
+const { size = 36, withText = true } = Astro.props;
+---
+
+<span class="logo">
+  <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden="true">
+    <defs>
+      <linearGradient id="lg-ring" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ff8a4c"></stop>
+        <stop offset="1" stop-color="#6d4ae0"></stop>
+      </linearGradient>
+    </defs>
+    <ellipse cx="24" cy="26" rx="20" ry="9" fill="none" stroke="url(#lg-ring)" stroke-width="3" transform="rotate(-24 24 26)"></ellipse>
+    <path d="M24 6c4.6 3 7 8 7 13.5V27H17v-7.5C17 14 19.4 9 24 6z" fill="currentColor"></path>
+    <circle cx="24" cy="17" r="2.6" fill="#ff8a4c"></circle>
+    <path d="M17 22.5 13 27v4l4-2M31 22.5l4 4.5v4l-4-2" fill="currentColor"></path>
+    <path d="M21 28.5h6l-1.4 6.5h-3.2z" fill="#ff8a4c"></path>
+  </svg>
+  {
+    withText && (
+      <span class="logo-text">
+        STEAMTECH<b>LAB</b>
+      </span>
+    )
+  }
+</span>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .logo-text {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    font-size: 1.08rem;
+  }
+  .logo-text b {
+    font-weight: 700;
+    margin-left: 4px;
+    color: var(--accent);
+  }
+</style>

@@ -1,0 +1,218 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import GemCycle from '../components/GemCycle.astro';
+import Icon from '../components/Icon.astro';
+
+const hedefler = [
+  { ikon: 'chart', b: 'Dijital modelleme', m: 'Simülasyon yazılımıyla roket tasarlamak ve veriye bakarak iyileştirmek.' },
+  { ikon: 'rocket', b: 'Uygulamalı mühendislik', m: 'Model roket üretmek, uçuş öncesi kontrolleri yapmak, sonuçlardan ders çıkarmak.' },
+  { ikon: 'cube', b: 'Üretim teknolojileri', m: '3B tasarım, tarama ve baskıyla işlevsel bir uzay bileşeni ortaya koymak.' },
+  { ikon: 'rover', b: 'Elektronik ve kodlama', m: 'Sensör ve motor sürücüyle çalışan bir rover prototipi geliştirmek.' },
+  { ikon: 'satellite', b: 'Millî uzay farkındalığı', m: 'Yerli uydu teknolojilerini ve yer istasyonlarını yakından tanımak.' },
+  { ikon: 'spark', b: 'Bilimsel model algısı', m: 'Modelin yalnızca bir görsel değil; açıklama, tahmin ve test aracı olduğunu kavramak.' },
+  { ikon: 'users', b: 'İş birliği', m: 'Dört kişilik takımlarda iletişim, görev paylaşımı ve birlikte üretme.' },
+  { ikon: 'telescope', b: 'Gökyüzü gözlemi', m: 'Teleskop kurmak, kullanmak ve gök cisimlerini tanımak.' },
+];
+
+const olcme = [
+  { b: 'Ön test – son test', m: 'Öğrencilerin bilimsel modellere bakışındaki değişim, programın başında ve sonunda ölçülür.' },
+  { b: 'Model değerlendirme rubriği', m: 'Takımların ürettiği çizim, 3B dosya ve simülasyon modelleri ortak ölçütlerle puanlanır.' },
+  { b: 'Yansıtıcı günlükler', m: 'Her günün sonunda öğrenciler ne öğrendiklerini ve nerede zorlandıklarını yazar.' },
+  { b: 'Görüşmeler', m: 'Program sonunda yapılan görüşmelerle deneyimler derinlemesine anlaşılır.' },
+];
+---
+
+<Base title="Proje Hakkında" description="STEAMTECH LAB'in amacı, hedef kitlesi, hedefleri ve model tabanlı öğrenme yaklaşımı.">
+  <PageHero
+    eyebrow="Proje hakkında"
+    title="Bilimi izlemek değil, bilimi yapmak."
+    lead="STEAMTECH LAB, uzay teknolojilerini lise öğrencileri için somut, uygulanabilir ve ulaşılabilir kılmayı amaçlayan bir bilim okuludur."
+  />
+
+  <section class="section">
+    <div class="wrap two">
+      <div class="reveal">
+        <span class="eyebrow">Neden?</span>
+        <h2>Uzay vizyonu, nitelikli insanla büyür</h2>
+        <p>
+          Uydu, roket ve keşif araçları; fizik, matematik, tasarım ve yazılımın aynı masada buluştuğu alanlardır. Bu
+          çok katmanlı yapı, daha önce mühendislik deneyimi olmayan öğrencilere çoğu zaman uzak gelir.
+        </p>
+        <p>
+          STEAMTECH LAB bu mesafeyi kısaltır: her konu, öğrencinin kendi elleriyle kurup sınayabileceği bir modele
+          dönüşür. Laboratuvar, donanım ve uzman desteğine erişimin sınırlı olduğu deprem bölgesindeki okullardan
+          gelen gençler için bu deneyim ayrıca bir fırsat eşitliği adımıdır.
+        </p>
+      </div>
+      <aside class="card facts reveal">
+        <h3>Kısaca</h3>
+        <dl>
+          <div><dt>Tarih</dt><dd>6–10 Eylül 2027</dd></div>
+          <div><dt>Yer</dt><dd>Düzce (3 gün) · Ankara (2 gün)</dd></div>
+          <div><dt>Katılımcı</dt><dd>24 lise öğrencisi + 6 öğretmen</dd></div>
+          <div><dt>Öncelikli iller</dt><dd>Adana, Adıyaman, Gaziantep, Hatay, Kahramanmaraş, Kilis, Malatya, Osmaniye, Şanlıurfa</dd></div>
+          <div><dt>Yaklaşım</dt><dd>Model tabanlı öğrenme · GEM döngüsü</dd></div>
+          <div><dt>Takımlar</dt><dd>4 kişilik 6 heterojen ekip</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Hedefler</span>
+        <h2>Program sonunda öğrenciler…</h2>
+      </div>
+      <div class="grid grid-4">
+        {
+          hedefler.map((h, i) => (
+            <article class="card goal reveal" style={`transition-delay:${(i % 4) * 70}ms`}>
+              <div class="icon-tile">
+                <Icon name={h.ikon} />
+              </div>
+              <h3>{h.b}</h3>
+              <p>{h.m}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Model tabanlı öğrenme</span>
+        <h2>Oluştur → Değerlendir → Revize et</h2>
+        <p class="lead">
+          Hata yapmak sürecin doğal bir parçasıdır. Her atölye, öğrencinin modelini kurduğu, veriyle sınadığı ve
+          geliştirdiği bir döngü olarak tasarlandı.
+        </p>
+      </div>
+      <GemCycle />
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap two">
+      <div class="reveal">
+        <span class="eyebrow">Ölçme ve değerlendirme</span>
+        <h2>Öğrenmeyi birden fazla yoldan izliyoruz</h2>
+        <p>
+          Nicel ve nitel veriler birlikte toplanır, ayrı ayrı çözümlenir ve bütünleştirilerek yorumlanır. Tüm veri
+          toplama süreçleri etik kurul onayı ve veli izni alındıktan sonra başlar.
+        </p>
+      </div>
+      <ol class="steps">
+        {
+          olcme.map((o, i) => (
+            <li class="reveal" style={`transition-delay:${i * 80}ms`}>
+              <span class="sn">{i + 1}</span>
+              <div>
+                <h3>{o.b}</h3>
+                <p>{o.m}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Sürdürülebilirlik</span>
+        <h2>Beş günden sonrası</h2>
+      </div>
+      <div class="grid grid-3">
+        <article class="card reveal">
+          <div class="icon-tile"><Icon name="book" /></div>
+          <h3>Açık eğitim kitapçığı</h3>
+          <p>Etkinlik kitapçığı, ücretsiz yazılım ve düşük maliyetli alternatiflerle birlikte herkesin erişimine açılır.</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon-tile"><Icon name="school" /></div>
+          <h3>Okullarda yaygınlaştırma</h3>
+          <p>Öğrenciler, öğretmenlerinin rehberliğinde kendi okullarında deneyimlerini akranlarıyla paylaşır.</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon-tile"><Icon name="spark" /></div>
+          <h3>Fikirden projeye</h3>
+          <p>Son gün tasarlanan proje fikirleri, öğretmen desteğiyle bilim ve teknoloji yarışmalarına hazırlanır.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .two {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: clamp(28px, 5vw, 64px);
+    align-items: start;
+  }
+  @media (max-width: 860px) {
+    .two {
+      grid-template-columns: 1fr;
+    }
+  }
+  .facts dl {
+    margin: 0;
+    display: grid;
+    gap: 14px;
+  }
+  .facts dt {
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .facts dd {
+    margin: 2px 0 0;
+    font-weight: 550;
+  }
+  .goal p {
+    color: var(--muted);
+    font-size: 0.96rem;
+  }
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 14px;
+  }
+  .steps li {
+    display: flex;
+    gap: 16px;
+    padding: 18px 20px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+  }
+  .steps h3 {
+    font-size: 1.08rem;
+    margin-bottom: 4px;
+  }
+  .steps p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.96rem;
+  }
+  .sn {
+    flex: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 700;
+    font-family: var(--font-display);
+  }
+</style>

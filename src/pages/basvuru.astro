@@ -1,0 +1,326 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../config/site';
+import { iller } from '../data/paydaslar';
+import { belgeler } from '../data/kaynaklar';
+import { trTarih } from '../lib/utils';
+
+const t = site.tarihler;
+const takvim = [
+  { b: 'Başvuruların açılması', d: t.basvuruAcilis },
+  { b: 'Son başvuru', d: t.basvuruKapanis },
+  { b: 'Sonuçların duyurulması', d: t.sonucIlani },
+  { b: 'Bilim okulu', d: t.baslangic, son: '6–10 Eylül 2027' },
+];
+const acik = Boolean(site.basvuruFormu.ogrenci || site.basvuruFormu.ogretmen);
+
+const ogrenci = [
+  'Okulun, depremden etkilenen 9 ildeki proje okullarından biri olması',
+  'Lisede 9., 10. ya da 11. sınıfta okuyor olmak',
+  'Roket, uydu veya uzay teknolojileri üzerine daha önce uygulamalı bir eğitime katılmamış olmak',
+  'Uzay-havacılık temalı başka bir TÜBİTAK 4004 bilim okuluna daha önce katılmamış olmak',
+  'Beş günün tamamında programda yer alabilecek olmak',
+  'Veli izni ve onam formlarını zamanında teslim edebilmek',
+];
+const ogretmen = [
+  'Seçilen öğrencinin okulunda görevli olmak (olmazsa aynı ilde görevli bir öğretmen)',
+  'Branş önceliği: Bilişim Teknolojileri ve Elektrik-Elektronik; sonra Matematik, Fizik, Kimya, Biyoloji',
+  'Gönüllü olarak katılmak ve beş gün boyunca bir öğrenci takımına eşlik etmek',
+  'Yolculuk, konaklama ve etkinliklerde öğrencilerin takibini üstlenmek',
+  'Program sonrası öğrendiklerini okulunda paylaşmak',
+];
+const adimlar = [
+  { b: 'Duyuru', m: 'Başvuru çağrısı İl Millî Eğitim Müdürlükleri aracılığıyla okullara ulaştırılır.' },
+  { b: 'Çevrim içi form', m: 'Öğrenci formu, kısa motivasyon sorularını da içerir. Öğretmenler ayrı formu doldurur.' },
+  { b: 'Değerlendirme', m: 'Motivasyon yanıtları dört ölçütle puanlanır; kız ve erkek öğrenciler arasında denge gözetilir.' },
+  { b: 'Sonuç ve belgeler', m: 'Seçilenlere okulları aracılığıyla ulaşılır; veli izinleri ve onam belgeleri toplanır.' },
+];
+const sss = [
+  {
+    s: 'Kimler başvurabilir?',
+    c: `Öncelik; ${iller.join(', ')} illerindeki proje okullarında okuyan 9, 10 ve 11. sınıf öğrencilerine verilir.`,
+  },
+  { s: 'Kaç kişi seçilecek?', c: '24 öğrenci ve onlara eşlik edecek 6 öğretmen. Öğrenciler 4 kişilik 6 takıma ayrılır.' },
+  {
+    s: 'Daha önce hiç kodlama veya tasarım yapmadım. Başvurabilir miyim?',
+    c: 'Evet. Program, bu alanlarda deneyimi olmayan öğrenciler için tasarlandı. Takımlar farklı beceri düzeylerini dengeleyecek şekilde kurulur.',
+  },
+  {
+    s: 'Program boyunca öğrenciler yalnız mı?',
+    c: 'Hayır. Her takıma bir refakatçi öğretmen eşlik eder; rehberler ve bir proje hekimi program süresince katılımcılarla birliktedir.',
+  },
+  {
+    s: 'Başvuru sırasında hangi kişisel veriler alınır?',
+    c: 'Yalnızca seçim ve organizasyon için gerekli bilgiler alınır. Ayrıntılar KVKK Aydınlatma Metni’nde yer alır.',
+  },
+];
+---
+
+<Base title="Başvuru" description="STEAMTECH LAB öğrenci ve öğretmen başvuru koşulları, takvim ve süreç.">
+  <PageHero
+    eyebrow="Başvuru"
+    title="Ekibe katıl"
+    lead="Deprem bölgesindeki proje okullarından lise öğrencileri ve onlara rehberlik edecek öğretmenler için başvuru bilgileri."
+  >
+    <div class="hero-actions">
+      {
+        acik ? (
+          <>
+            {site.basvuruFormu.ogrenci && (
+              <a class="btn btn-primary" href={site.basvuruFormu.ogrenci} target="_blank" rel="noopener">
+                Öğrenci başvurusu <Icon name="external" />
+              </a>
+            )}
+            {site.basvuruFormu.ogretmen && (
+              <a class="btn btn-ghost-dark" href={site.basvuruFormu.ogretmen} target="_blank" rel="noopener">
+                Öğretmen başvurusu <Icon name="external" />
+              </a>
+            )}
+          </>
+        ) : (
+          <span class="chip status">Başvurular henüz açılmadı · Takvim duyurulacak</span>
+        )
+      }
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap">
+      <ol class="cal">
+        {
+          takvim.map((k) => (
+            <li class:list={[{ set: Boolean(k.d) }]}>
+              <Icon name="calendar" size={20} />
+              <span>{k.b}</span>
+              <strong>{k.son ?? (k.d ? trTarih(k.d) : 'Duyurulacak')}</strong>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap grid grid-2">
+      <article class="card reveal">
+        <span class="chip accent">24 kişi</span>
+        <h2 class="h3">Öğrenci başvuru koşulları</h2>
+        <ul class="list-check">{ogrenci.map((o) => <li>{o}</li>)}</ul>
+      </article>
+      <article class="card reveal">
+        <span class="chip cyan">6 kişi</span>
+        <h2 class="h3">Refakatçi öğretmen koşulları</h2>
+        <ul class="list-check">{ogretmen.map((o) => <li>{o}</li>)}</ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Süreç</span>
+        <h2>Başvurudan kalkışa</h2>
+      </div>
+      <ol class="flow">
+        {
+          adimlar.map((a, i) => (
+            <li class="reveal" style={`transition-delay:${i * 80}ms`}>
+              <span class="fn">{i + 1}</span>
+              <h3>{a.b}</h3>
+              <p>{a.m}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap two">
+      <div>
+        <span class="eyebrow">Sık sorulanlar</span>
+        <h2>Merak edilenler</h2>
+        <div class="faq">
+          {
+            sss.map((q) => (
+              <details>
+                <summary>{q.s}</summary>
+                <p>{q.c}</p>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+      <aside>
+        <div class="card">
+          <h3>Belgeler</h3>
+          <ul class="docs">
+            {
+              belgeler.map((b) => (
+                <li>
+                  <a href={b.url} target="_blank" rel="noopener">
+                    <Icon name="download" size={18} /> {b.ad}
+                  </a>
+                </li>
+              ))
+            }
+            <li>
+              <a href="/kvkk/"><Icon name="shield" size={18} /> KVKK Aydınlatma Metni</a>
+            </li>
+          </ul>
+        </div>
+        <div class="notice" style="margin-top:16px">
+          <Icon name="info" />
+          <p>
+            Katılımcı listeleri kişisel verilerin korunması amacıyla açık adla yayımlanmaz; sonuçlar okullar aracılığıyla
+            bildirilir.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+  }
+  .status {
+    background: rgb(255 255 255 / 8%);
+    color: var(--space-text);
+    border-color: rgb(255 255 255 / 20%);
+    padding: 8px 16px;
+    font-size: 0.92rem;
+  }
+  .cal {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 12px;
+  }
+  .cal li {
+    display: grid;
+    gap: 4px;
+    padding: 20px;
+    border-radius: var(--radius);
+    border: 1px dashed var(--line);
+    color: var(--muted);
+  }
+  .cal li.set {
+    border-style: solid;
+    background: var(--surface);
+  }
+  .cal li :global(svg) {
+    color: var(--accent);
+  }
+  .cal strong {
+    color: var(--text);
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+  }
+  .h3 {
+    font-size: 1.4rem;
+    margin: 14px 0 18px;
+  }
+  .flow {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+    gap: 16px;
+    counter-reset: f;
+  }
+  .flow li {
+    padding: 24px;
+    border-radius: var(--radius);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    position: relative;
+  }
+  .flow p {
+    color: var(--muted);
+    margin: 0;
+    font-size: 0.96rem;
+  }
+  .fn {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 700;
+    font-family: var(--font-display);
+    margin-bottom: 16px;
+  }
+  .two {
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    gap: clamp(28px, 5vw, 56px);
+    align-items: start;
+  }
+  @media (max-width: 860px) {
+    .two {
+      grid-template-columns: 1fr;
+    }
+  }
+  .faq {
+    display: grid;
+    gap: 10px;
+    margin-top: 24px;
+  }
+  details {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 0 20px;
+  }
+  summary {
+    cursor: pointer;
+    padding: 16px 0;
+    font-weight: 600;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::after {
+    content: '+';
+    font-size: 1.4rem;
+    line-height: 1;
+    color: var(--accent);
+    transition: transform 0.2s;
+  }
+  details[open] summary::after {
+    transform: rotate(45deg);
+  }
+  details p {
+    color: var(--muted);
+    padding-bottom: 6px;
+  }
+  .docs {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 10px;
+  }
+  .docs a {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    font-weight: 550;
+  }
+</style>

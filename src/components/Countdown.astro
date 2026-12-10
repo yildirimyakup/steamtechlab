@@ -1,0 +1,91 @@
+---
+import { site } from '../config/site';
+const hedef = site.tarihler.baslangic;
+---
+
+<div class="countdown" data-countdown={hedef} data-bitis={site.tarihler.bitis} aria-live="polite">
+  <div class="cd-label" data-cd-label>Geri sayım</div>
+  <div class="cells">
+    <div class="cell"><span data-u="d">—</span><small>gün</small></div>
+    <div class="cell"><span data-u="h">—</span><small>saat</small></div>
+    <div class="cell"><span data-u="m">—</span><small>dakika</small></div>
+    <div class="cell"><span data-u="s">—</span><small>saniye</small></div>
+  </div>
+</div>
+
+<style>
+  .countdown {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px 18px;
+    border-radius: 18px;
+    background: rgb(255 255 255 / 6%);
+    border: 1px solid rgb(255 255 255 / 14%);
+    backdrop-filter: blur(6px);
+  }
+  .cd-label {
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--space-muted);
+  }
+  .cells {
+    display: flex;
+    gap: 10px;
+  }
+  .cell {
+    min-width: 64px;
+    text-align: center;
+  }
+  .cell span {
+    display: block;
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+  }
+  .cell small {
+    font-size: 0.75rem;
+    color: var(--space-muted);
+  }
+  @media (max-width: 420px) {
+    .cell {
+      min-width: 52px;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-countdown]').forEach((el) => {
+    const start = new Date(el.dataset.countdown!).getTime();
+    const end = new Date(el.dataset.bitis!).getTime();
+    const label = el.querySelector('[data-cd-label]')!;
+    const u = (k: string) => el.querySelector<HTMLElement>(`[data-u="${k}"]`)!;
+    const pad = (n: number) => String(n).padStart(2, '0');
+    const tick = () => {
+      const now = Date.now();
+      if (now >= end) {
+        label.textContent = 'Bilim okulu tamamlandı — teşekkürler!';
+        el.querySelector('.cells')?.remove();
+        return;
+      }
+      if (now >= start) {
+        label.textContent = 'Bilim okulu şu anda sürüyor';
+        el.querySelector('.cells')?.remove();
+        return;
+      }
+      label.textContent = 'Kalkışa kalan süre';
+      let diff = Math.floor((start - now) / 1000);
+      const d = Math.floor(diff / 86400);
+      diff %= 86400;
+      u('d').textContent = String(d);
+      u('h').textContent = pad(Math.floor(diff / 3600));
+      u('m').textContent = pad(Math.floor((diff % 3600) / 60));
+      u('s').textContent = pad(diff % 60);
+      setTimeout(tick, 1000);
+    };
+    tick();
+  });
+</script>

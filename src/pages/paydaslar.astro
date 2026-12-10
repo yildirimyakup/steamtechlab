@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import DestekBandi from '../components/DestekBandi.astro';
+import { paydaslar } from '../data/paydaslar';
+import { site } from '../config/site';
+---
+
+<Base title="Paydaşlar" description="STEAMTECH LAB'e katkı sunan üniversiteler ve kurumlar.">
+  <PageHero
+    eyebrow="Paydaşlar"
+    title="Birlikte daha yükseğe"
+    lead="Üniversite laboratuvarları, bir rasathane, ulusal uydu operatörü ve millî eğitim kurumları aynı hedef için bir araya geldi."
+  />
+
+  <section class="section">
+    <div class="wrap">
+      {
+        site.tubitak.destekleniyor && (
+          <div style="margin-bottom:48px">
+            <DestekBandi />
+          </div>
+        )
+      }
+      <ul class="partners">
+        {
+          paydaslar.map((p, i) => (
+            <li class="card reveal" style={`transition-delay:${(i % 3) * 70}ms`}>
+              {p.logo ? (
+                <img src={`/logolar/${p.logo}`} alt={p.ad} class="plogo" loading="lazy" />
+              ) : (
+                <div class="icon-tile">
+                  <Icon name="school" />
+                </div>
+              )}
+              <h2 class="h3">{p.ad}</h2>
+              <p>{p.katki}</p>
+              <span class="chip">
+                <Icon name="pin" size={14} /> {p.sehir}
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .partners {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 16px;
+  }
+  .h3 {
+    font-size: 1.2rem;
+  }
+  p {
+    color: var(--muted);
+  }
+  .plogo {
+    height: 52px;
+    width: auto;
+    margin-bottom: 18px;
+  }
+</style>

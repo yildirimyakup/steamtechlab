@@ -1,0 +1,29 @@
+---
+/**
+ * İndirme yönlendirmesi: /indir/<id>/ sayfası bir sayfa görüntülemesi olarak sayılır,
+ * ardından dosyaya yönlendirir. Böylece "kitapçık kaç kez indirildi" sorusu
+ * ziyaretçi istatistiklerinden yanıtlanabilir.
+ */
+import Base from '../../layouts/Base.astro';
+import { ciktilar } from '../../data/kaynaklar';
+
+export function getStaticPaths() {
+  return ciktilar.filter((c) => c.dosya).map((c) => ({ params: { id: c.id }, props: { c } }));
+}
+const { c } = Astro.props;
+const href = `/belgeler/${c.dosya}`;
+---
+
+<Base title={`${c.baslik} indiriliyor`}>
+  <section class="section">
+    <div class="wrap" style="text-align:center">
+      <h1 style="font-size:2rem">{c.baslik}</h1>
+      <p>İndirme başlamazsa <a href={href} data-dl>buraya tıklayın</a>.</p>
+      <p><a href="/kaynaklar/">← Kaynaklara dön</a></p>
+    </div>
+  </section>
+  <script>
+    const a = document.querySelector<HTMLAnchorElement>('[data-dl]');
+    if (a) setTimeout(() => (location.href = a.href), 900);
+  </script>
+</Base>

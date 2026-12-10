@@ -1,0 +1,79 @@
+---
+/**
+ * TÜBİTAK görünürlük bandı.
+ * 4004 Görünürlük Rehberi sırası: TÜBİTAK → 4004 Destek Programları → Kurum → (varsa) Proje logosu.
+ * Yalnızca site.tubitak.destekleniyor === true olduğunda ve logo dosyaları public/logolar/ içinde
+ * bulunduğunda görüntülenir. Logolar oranı bozulmadan, renk değiştirilmeden kullanılmalıdır.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { site } from '../config/site';
+
+const dir = path.join(process.cwd(), 'public', 'logolar');
+const find = (base: string) => {
+  for (const ext of ['svg', 'png', 'webp', 'jpg']) {
+    if (fs.existsSync(path.join(dir, `${base}.${ext}`))) return `/logolar/${base}.${ext}`;
+  }
+  return null;
+};
+const logolar = [
+  { src: find('tubitak'), alt: 'TÜBİTAK', ana: true },
+  { src: find('4004'), alt: 'TÜBİTAK 4004 Destek Programları', ana: true },
+  { src: find('kurum'), alt: site.kurum.ad || 'Yürütücü kurum', ana: false },
+  { src: find('proje'), alt: 'STEAMTECH LAB', ana: false },
+].filter((l) => l.src);
+
+const goster = site.tubitak.destekleniyor;
+---
+
+{
+  goster && (
+    <div class="destek">
+      {logolar.length > 0 && (
+        <div class="logos">
+          {logolar.map((l) => (
+            <img src={l.src!} alt={l.alt} class:list={[{ ana: l.ana }]} loading="lazy" />
+          ))}
+        </div>
+      )}
+      <p>
+        Bu proje <strong>TÜBİTAK {site.tubitak.program}</strong> kapsamında desteklenmektedir.
+        {site.tubitak.projeNo && <span> Proje No: {site.tubitak.projeNo}</span>}
+      </p>
+    </div>
+  )
+}
+
+<style>
+  .destek {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 28px;
+    padding: 20px 24px;
+    border-radius: var(--radius-sm);
+    background: #fff;
+    color: #1d1d1b;
+    border: 1px solid var(--line);
+  }
+  .logos {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .logos img {
+    height: 44px;
+    width: auto;
+  }
+  /* Kurum ve proje logoları ana logoların %80'ini geçemez */
+  .logos img:not(.ana) {
+    height: 35px;
+  }
+  p {
+    margin: 0;
+    font-size: 0.9rem;
+    flex: 1 1 260px;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  }
+</style>

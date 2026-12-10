@@ -1,0 +1,18 @@
+TÜBİTAK GÖRÜNÜRLÜK LOGOLARI
+===========================
+Proje destek kararı aldıktan sonra bu klasöre şu adlarla logo dosyalarını koyun
+(svg tercih edilir, png/webp/jpg da olur):
+
+  tubitak.svg  -> TÜBİTAK logosu
+  4004.svg     -> "Destek Programları 4004" logosu (tubitak.gov.tr/4004 sayfasından)
+  kurum.png    -> Yürütücü kurum logosu
+  proje.svg    -> (varsa) proje logosu
+
+Sonra src/config/site.ts içinde tubitak.destekleniyor = true yapın ve proje numarasını yazın.
+
+Görünürlük Rehberi kuralları:
+- Logolar yalnızca TÜBİTAK'ın yayımladığı dosyalardan alınır; renk, oran ve biçim değiştirilmez.
+- Sıra: TÜBİTAK -> 4004 -> Kurum -> (varsa) Proje logosu.
+- Kurum logoları TÜBİTAK ve 4004 logolarının %80'ini geçemez (site bunu otomatik uygular).
+- Karışık zemin veya insan yüzü üzerine logo konmaz.
+- Tanıtım ve görsel materyaller YAYINLANMADAN ÖNCE Destek Programları Müdürlüğü'nden onay alınmalıdır.

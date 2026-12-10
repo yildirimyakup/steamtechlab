@@ -1,0 +1,206 @@
+---
+import { gem } from '../data/atolyeler';
+/* Üç düğümlü döngü diyagramı; düğümlere tıklanınca/odaklanınca açıklama değişir. */
+const R = 120;
+const C = 160;
+const nodes = gem.map((g, i) => {
+  const ang = (-90 + i * 120) * (Math.PI / 180);
+  return { ...g, x: C + R * Math.cos(ang), y: C + R * Math.sin(ang) };
+});
+---
+
+<div class="gem" data-gem>
+  <div class="diagram">
+    <svg viewBox="0 0 320 320" role="img" aria-labelledby="gem-title">
+      <title id="gem-title">GEM döngüsü: Oluştur, Değerlendir, Revize Et</title>
+      <defs>
+        <marker id="gem-arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M0 0 10 5 0 10z" fill="currentColor"></path>
+        </marker>
+      </defs>
+      <circle cx={C} cy={C} r={R} class="track"></circle>
+      {
+        nodes.map((_, i) => {
+          const a1 = (-90 + i * 120 + 24) * (Math.PI / 180);
+          const a2 = (-90 + (i + 1) * 120 - 24) * (Math.PI / 180);
+          const x1 = C + R * Math.cos(a1),
+            y1 = C + R * Math.sin(a1);
+          const x2 = C + R * Math.cos(a2),
+            y2 = C + R * Math.sin(a2);
+          return <path d={`M${x1} ${y1} A${R} ${R} 0 0 1 ${x2} ${y2}`} class="arc" marker-end="url(#gem-arrow)" />;
+        })
+      }
+      <circle cx={C} cy={C} r="6" class="dot-orbit"></circle>
+      <text x={C} y={C - 6} text-anchor="middle" class="center-t">MODEL</text>
+      <text x={C} y={C + 16} text-anchor="middle" class="center-s">döngüsü</text>
+    </svg>
+    {
+      nodes.map((n, i) => (
+        <button
+          type="button"
+          class:list={['node', { on: i === 0 }]}
+          style={`left:${(n.x / 320) * 100}%;top:${(n.y / 320) * 100}%`}
+          data-i={i}
+          aria-pressed={i === 0 ? 'true' : 'false'}
+        >
+          <span class="letter">{n.harf}</span>
+          <span class="nname">{n.ad}</span>
+        </button>
+      ))
+    }
+  </div>
+  <div class="panel">
+    {
+      nodes.map((n, i) => (
+        <div class="desc" data-desc={i} hidden={i !== 0}>
+          <span class="chip accent">
+            {n.harf} · {n.en}
+          </span>
+          <h3>{n.ad}</h3>
+          <p>{n.metin}</p>
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .gem {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(24px, 4vw, 56px);
+    align-items: center;
+  }
+  @media (max-width: 820px) {
+    .gem {
+      grid-template-columns: 1fr;
+    }
+  }
+  .diagram {
+    position: relative;
+    width: min(100%, 380px);
+    margin-inline: auto;
+    color: var(--accent);
+  }
+  svg {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .track {
+    fill: none;
+    stroke: var(--line);
+    stroke-width: 1;
+    stroke-dasharray: 3 6;
+  }
+  .arc {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+  }
+  .dot-orbit {
+    fill: var(--violet);
+    transform-origin: 160px 160px;
+    offset-path: circle(120px at 160px 160px);
+    animation: orbit 9s linear infinite;
+  }
+  @keyframes orbit {
+    to {
+      offset-distance: 100%;
+    }
+  }
+  .center-t {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: 0.12em;
+    fill: var(--text);
+  }
+  .center-s {
+    font-size: 13px;
+    fill: var(--muted);
+  }
+  .node {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    color: var(--text);
+    font: inherit;
+    padding: 0;
+  }
+  .letter {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.6rem;
+    background: var(--surface);
+    border: 2px solid var(--line);
+    box-shadow: var(--shadow);
+    transition:
+      transform 0.25s,
+      background 0.25s,
+      border-color 0.25s;
+  }
+  .nname {
+    font-size: 0.85rem;
+    font-weight: 600;
+    background: var(--bg);
+    padding: 0 6px;
+    border-radius: 6px;
+  }
+  .node.on .letter,
+  .node:hover .letter {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+    transform: scale(1.08);
+  }
+  .panel {
+    min-height: 190px;
+  }
+  .desc h3 {
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    margin: 14px 0 10px;
+  }
+  .desc p {
+    font-size: 1.12rem;
+    color: var(--muted);
+    max-width: 46ch;
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-gem]').forEach((root) => {
+    const nodes = root.querySelectorAll<HTMLButtonElement>('.node');
+    const descs = root.querySelectorAll<HTMLElement>('.desc');
+    let idx = 0;
+    let auto = true;
+    const show = (i: number) => {
+      idx = i;
+      nodes.forEach((n, j) => {
+        n.classList.toggle('on', j === i);
+        n.setAttribute('aria-pressed', String(j === i));
+      });
+      descs.forEach((d, j) => (d.hidden = j !== i));
+    };
+    nodes.forEach((n, i) =>
+      n.addEventListener('click', () => {
+        auto = false;
+        show(i);
+      }),
+    );
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setInterval(() => auto && show((idx + 1) % nodes.length), 4500);
+    }
+  });
+</script>

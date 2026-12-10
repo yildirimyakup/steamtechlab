@@ -1,0 +1,154 @@
+---
+import { site, nav } from '../config/site';
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import DestekBandi from './DestekBandi.astro';
+
+const sosyal = Object.entries(site.sosyal).filter(([, url]) => url);
+const yil = new Date().getFullYear();
+---
+
+<footer class="footer space">
+  <div class="wrap">
+    {
+      site.tubitak.destekleniyor && (
+        <div class="destek-wrap">
+          <DestekBandi />
+        </div>
+      )
+    }
+    <div class="cols">
+      <div class="about">
+        <Logo />
+        <p class="muted">{site.tamAd}</p>
+        <p class="muted small">
+          6–10 Eylül 2027 · Düzce &amp; Ankara
+        </p>
+        {
+          sosyal.length > 0 && (
+            <div class="social">
+              {sosyal.map(([ad, url]) => (
+                <a href={url} target="_blank" rel="noopener" aria-label={ad}>
+                  <Icon name={ad} size={20} />
+                </a>
+              ))}
+            </div>
+          )
+        }
+      </div>
+      <nav aria-label="Alt menü">
+        <h2 class="fh">Sayfalar</h2>
+        <ul>
+          {
+            nav.map((n) => (
+              <li>
+                <a href={n.href}>{n.label}</a>
+              </li>
+            ))
+          }
+          <li><a href="/paydaslar/">Paydaşlar</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 class="fh">İletişim</h2>
+        <ul>
+          {
+            site.iletisim.eposta && (
+              <li>
+                <a href={`mailto:${site.iletisim.eposta}`}>{site.iletisim.eposta}</a>
+              </li>
+            )
+          }
+          <li><a href="/iletisim/">İletişim sayfası</a></li>
+          <li><a href="/kvkk/">KVKK Aydınlatma Metni</a></li>
+          <li>
+            <a href={site.tubitak.programSayfasi} target="_blank" rel="noopener">TÜBİTAK 4004 Programı</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© {yil} {site.kisaAd}</span>
+      <span>Bu site reklam ve izleme çerezi kullanmaz.</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    padding-block: 64px 28px;
+    border-top: 1px solid rgb(255 255 255 / 8%);
+  }
+  nav ul {
+    grid-template-columns: repeat(2, minmax(0, max-content));
+    column-gap: 32px;
+  }
+  .destek-wrap {
+    margin-bottom: 48px;
+  }
+  .cols {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 40px;
+  }
+  @media (max-width: 760px) {
+    .cols {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+  }
+  .about p {
+    margin: 14px 0 0;
+    max-width: 36ch;
+  }
+  .small {
+    font-size: 0.9rem;
+  }
+  .fh {
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--space-muted);
+    margin-bottom: 14px;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+  }
+  a {
+    color: var(--space-text);
+    text-decoration: none;
+    opacity: 0.85;
+  }
+  a:hover {
+    opacity: 1;
+    text-decoration: underline;
+  }
+  .social {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .social a {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgb(255 255 255 / 18%);
+  }
+  .legal {
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid rgb(255 255 255 / 12%);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 0.85rem;
+    color: var(--space-muted);
+  }
+</style>

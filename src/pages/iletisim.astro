@@ -1,0 +1,90 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../config/site';
+
+const sosyal = Object.entries(site.sosyal).filter(([, u]) => u);
+const adlar: Record<string, string> = { instagram: 'Instagram', youtube: 'YouTube', x: 'X', facebook: 'Facebook' };
+---
+
+<Base title="İletişim" description="STEAMTECH LAB proje ekibiyle iletişim.">
+  <PageHero eyebrow="İletişim" title="Bize ulaşın" lead="Başvuru, iş birliği ve basın talepleriniz için proje ekibine yazabilirsiniz." />
+
+  <section class="section">
+    <div class="wrap grid grid-3">
+      <article class="card">
+        <div class="icon-tile"><Icon name="mail" /></div>
+        <h2 class="h3">E-posta</h2>
+        {
+          site.iletisim.eposta ? (
+            <p>
+              <a href={`mailto:${site.iletisim.eposta}`}>{site.iletisim.eposta}</a>
+            </p>
+          ) : (
+            <p class="muted">Yakında paylaşılacak.</p>
+          )
+        }
+      </article>
+      <article class="card">
+        <div class="icon-tile"><Icon name="pin" /></div>
+        <h2 class="h3">Konum</h2>
+        <p>Düzce Üniversitesi, Düzce</p>
+        <p class="muted">4–5. günler: Ankara</p>
+      </article>
+      <article class="card">
+        <div class="icon-tile"><Icon name="users" /></div>
+        <h2 class="h3">Sosyal medya</h2>
+        {
+          sosyal.length ? (
+            <ul class="soc">
+              {sosyal.map(([k, u]) => (
+                <li>
+                  <a href={u} target="_blank" rel="noopener">
+                    <Icon name={k} size={18} /> {adlar[k] ?? k}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p class="muted">Hesaplarımız yakında duyurulacak.</p>
+          )
+        }
+      </article>
+    </div>
+  </section>
+
+  <section class="section tight alt">
+    <div class="wrap">
+      <div class="notice">
+        <Icon name="shield" />
+        <p>
+          Bir fotoğraf veya içeriğin kaldırılmasını istiyorsanız e-postanızda ilgili sayfanın bağlantısını belirtmeniz
+          yeterlidir. Kişisel verilerinize ilişkin haklarınız için <a href="/kvkk/">KVKK Aydınlatma Metni</a>'ni
+          inceleyebilirsiniz.
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .h3 {
+    font-size: 1.2rem;
+  }
+  .muted {
+    color: var(--muted);
+  }
+  .soc {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 8px;
+  }
+  .soc a {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+  }
+</style>

@@ -1,0 +1,57 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import { duyurulariGetir, trTarih } from '../../lib/utils';
+
+export async function getStaticPaths() {
+  const all = await duyurulariGetir();
+  return all.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<Base title={entry.data.baslik} description={entry.data.ozet}>
+  <PageHero eyebrow={entry.data.kategori} title={entry.data.baslik}>
+    <p class="date">
+      <Icon name="calendar" size={18} />
+      <time datetime={entry.data.tarih.toISOString()}>{trTarih(entry.data.tarih)}</time>
+    </p>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap">
+      {entry.data.kapak && <img src={entry.data.kapak} alt="" class="cover" />}
+      <article class="prose">
+        <Content />
+      </article>
+      <p class="back">
+        <a href="/duyurular/">← Tüm duyurular</a>
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .date {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    color: var(--space-muted);
+    margin: 0;
+  }
+  .cover {
+    width: 100%;
+    max-height: 460px;
+    object-fit: cover;
+    border-radius: var(--radius);
+    margin-bottom: 40px;
+  }
+  .back {
+    margin-top: 48px;
+    font-weight: 600;
+  }
+</style>

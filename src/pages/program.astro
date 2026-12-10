@@ -1,0 +1,269 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { program } from '../data/program';
+
+const turEtiket: Record<string, string> = {
+  atolye: 'Atölye',
+  saha: 'Saha',
+  gezi: 'Teknik gezi',
+  gozlem: 'Gözlem',
+  'tören': 'Tören',
+  olcme: 'Değerlendirme',
+  mola: 'Mola',
+};
+---
+
+<Base title="Eğitim Programı" description="STEAMTECH LAB 6–10 Eylül 2027 günlük eğitim programı.">
+  <PageHero
+    eyebrow="Eğitim programı"
+    title="Beş günlük görev planı"
+    lead="Her gün yeni bir görev. Saatler, eğitmenler ve mekânlar aşağıda; hava koşullarına bağlı etkinliklerde değişiklik olabilir."
+  >
+    <div class="day-tabs" role="tablist" aria-label="Günler">
+      {
+        program.map((g, i) => (
+          <button
+            role="tab"
+            type="button"
+            id={`tab-${g.gun}`}
+            aria-controls={`gun-${g.gun}`}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            tabindex={i === 0 ? 0 : -1}
+            data-tab={g.gun}
+          >
+            <span>{g.gun}. Gün</span>
+            <small>{g.tarih.replace(' 2027', '')}</small>
+          </button>
+        ))
+      }
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap">
+      {
+        program.map((g, i) => (
+          <article class="panel" id={`gun-${g.gun}`} role="tabpanel" aria-labelledby={`tab-${g.gun}`} hidden={i !== 0}>
+            <header class="phead">
+              <div>
+                <span class="eyebrow">
+                  {g.tarih} · {g.haftaGunu}
+                </span>
+                <h2>{g.tema}</h2>
+                <p class="lead">{g.ozet}</p>
+              </div>
+              <span class="chip cyan place">
+                <Icon name="pin" size={16} /> {g.yer}
+              </span>
+            </header>
+            <ol class="timeline">
+              {g.oturumlar.map((o) => (
+                <li class:list={['slot', o.tur]}>
+                  <time>{o.saat}</time>
+                  <div class="body">
+                    <div class="tags">
+                      {o.tur && <span class="chip">{turEtiket[o.tur]}</span>}
+                      {o.no && <span class="chip accent">Etkinlik {o.no}</span>}
+                    </div>
+                    <h3>{o.baslik}</h3>
+                    {o.kisi && <p>{o.kisi}</p>}
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </article>
+        ))
+      }
+      <noscript>
+        <style>
+          .panel[hidden] {
+            display: block !important;
+            margin-top: 64px;
+          }
+        </style>
+      </noscript>
+
+      <div class="notice" style="margin-top:48px">
+        <Icon name="info" />
+        <p>
+          Model roket uçuşları ve gece gözlemi hava koşullarına bağlıdır; gerektiğinde gün ve saatleri güncellenir.
+          Değişiklikler <a href="/duyurular/">Duyurular</a> sayfasından paylaşılır.
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .day-tabs {
+    display: flex;
+    gap: 8px;
+    margin-top: 28px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .day-tabs button {
+    flex: none;
+  }
+  .day-tabs button {
+    display: grid;
+    text-align: left;
+    padding: 10px 18px;
+    border-radius: 14px;
+    border: 1px solid rgb(255 255 255 / 20%);
+    background: rgb(255 255 255 / 5%);
+    color: var(--space-text);
+    cursor: pointer;
+    font: inherit;
+    font-family: var(--font-display);
+    font-weight: 600;
+  }
+  .day-tabs small {
+    font-family: var(--font-body);
+    font-weight: 400;
+    color: var(--space-muted);
+    font-size: 0.8rem;
+  }
+  .day-tabs button[aria-selected='true'] {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .day-tabs button[aria-selected='true'] small {
+    color: #fff;
+  }
+  .phead {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    margin-bottom: 36px;
+  }
+  .place {
+    font-size: 0.92rem;
+    padding: 8px 14px;
+  }
+  .timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    position: relative;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 74px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: var(--line);
+  }
+  .slot {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: 34px;
+    padding-bottom: 22px;
+    position: relative;
+  }
+  .slot::before {
+    content: '';
+    position: absolute;
+    left: 69px;
+    top: 8px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2.5px solid var(--accent);
+  }
+  .slot.mola::before,
+  .slot.olcme::before {
+    border-color: var(--line);
+  }
+  .slot.gozlem::before,
+  .slot.gezi::before {
+    border-color: var(--cyan);
+  }
+  time {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    padding-top: 2px;
+  }
+  .body {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 16px 20px;
+  }
+  .slot.mola .body,
+  .slot.olcme .body {
+    background: transparent;
+    border-style: dashed;
+    padding-block: 10px;
+  }
+  .slot.mola .tags,
+  .slot.olcme .tags {
+    display: none;
+  }
+  .slot.mola h3,
+  .slot.olcme h3 {
+    font-size: 0.98rem;
+    font-weight: 500;
+    color: var(--muted);
+  }
+  .tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  .body h3 {
+    font-size: 1.1rem;
+    margin: 0;
+  }
+  .body p {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 0.93rem;
+  }
+  @media (max-width: 560px) {
+    .timeline::before,
+    .slot::before {
+      display: none;
+    }
+    .slot {
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+  }
+</style>
+
+<script>
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('[data-tab]')];
+  const select = (gun: string, focus = false) => {
+    tabs.forEach((t) => {
+      const on = t.dataset.tab === gun;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      if (on && focus) t.focus();
+      const panel = document.getElementById(`gun-${t.dataset.tab}`);
+      if (panel) panel.hidden = !on;
+    });
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => {
+      select(t.dataset.tab!);
+      history.replaceState(null, '', `#gun-${t.dataset.tab}`);
+    });
+    t.addEventListener('keydown', (e) => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) select(tabs[(i + d + tabs.length) % tabs.length].dataset.tab!, true);
+    });
+  });
+  const m = location.hash.match(/^#gun-(\d)$/);
+  if (m) select(m[1]);
+</script>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <radialGradient id="g1" cx="85%" cy="0%" r="70%"><stop offset="0" stop-color="#6d4ae0" stop-opacity=".55"/><stop offset="1" stop-color="#6d4ae0" stop-opacity="0"/></radialGradient>
+    <radialGradient id="g2" cx="0%" cy="100%" r="60%"><stop offset="0" stop-color="#e8571a" stop-opacity=".4"/><stop offset="1" stop-color="#e8571a" stop-opacity="0"/></radialGradient>
+    <radialGradient id="pl" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ffb489"/><stop offset=".45" stop-color="#e8571a"/><stop offset="1" stop-color="#3b1250"/></radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#070b1d"/>
+  <rect width="1200" height="630" fill="url(#g1)"/>
+  <rect width="1200" height="630" fill="url(#g2)"/>
+  <g fill="#fff" opacity=".7"><circle cx="120" cy="80" r="1.5"/><circle cx="380" cy="40" r="1"/><circle cx="640" cy="110" r="1.4"/><circle cx="760" cy="520" r="1.2"/><circle cx="560" cy="580" r="1"/><circle cx="1100" cy="560" r="1.5"/><circle cx="260" cy="540" r="1"/><circle cx="700" cy="300" r="1"/></g>
+  <circle cx="990" cy="330" r="160" fill="url(#pl)"/>
+  <ellipse cx="990" cy="330" rx="260" ry="84" fill="none" stroke="#a48bff" stroke-width="3" opacity=".7" transform="rotate(-18 990 330)"/>
+  <text x="80" y="170" font-family="Helvetica, Arial, sans-serif" font-size="26" font-weight="700" letter-spacing="5" fill="#ffb08a">STEAMTECH LAB</text>
+  <text x="80" y="270" font-family="Helvetica, Arial, sans-serif" font-size="72" font-weight="700" fill="#eaf0ff">Uzayı modelle,</text>
+  <text x="80" y="355" font-family="Helvetica, Arial, sans-serif" font-size="72" font-weight="700" fill="#eaf0ff">geleceği tasarla.</text>
+  <text x="80" y="440" font-family="Helvetica, Arial, sans-serif" font-size="30" fill="#a7b3d8">Model Tabanlı STEAM Uygulama Atölyesi</text>
+  <text x="80" y="520" font-family="Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#ff8a4c">6–10 Eylül 2027 · Düzce &amp; Ankara</text>
+</svg>

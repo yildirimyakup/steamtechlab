@@ -1,0 +1,168 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import { duyurulariGetir, trTarih } from '../../lib/utils';
+
+const duyurular = await duyurulariGetir();
+const kategoriler = [...new Set(duyurular.map((d) => d.data.kategori))];
+---
+
+<Base title="Duyurular" description="STEAMTECH LAB duyuruları, başvuru takvimi ve etkinlik haberleri.">
+  <PageHero eyebrow="Duyurular" title="Haberler ve duyurular" lead="Başvuru takvimi, katılımcı bilgilendirmeleri ve etkinlik günlerinden haberler." />
+
+  <section class="section">
+    <div class="wrap">
+      {
+        kategoriler.length > 1 && (
+          <div class="filters" role="group" aria-label="Kategori filtresi">
+            <button type="button" class="chip on" data-filter="">
+              Tümü
+            </button>
+            {kategoriler.map((k) => (
+              <button type="button" class="chip" data-filter={k}>
+                {k}
+              </button>
+            ))}
+          </div>
+        )
+      }
+      {
+        duyurular.length === 0 ? (
+          <p class="lead">Henüz duyuru yok.</p>
+        ) : (
+          <ul class="news-list">
+            {duyurular.map((d) => (
+              <li data-kat={d.data.kategori}>
+                <a href={`/duyurular/${d.id}/`} class="item">
+                  <time datetime={d.data.tarih.toISOString()}>
+                    <span class="day">{trTarih(d.data.tarih, { day: 'numeric' })}</span>
+                    <span class="my">{trTarih(d.data.tarih, { month: 'short', year: 'numeric' })}</span>
+                  </time>
+                  <div>
+                    <div class="tags">
+                      <span class="chip cyan">{d.data.kategori}</span>
+                      {d.data.sabit && <span class="chip accent">Sabit</span>}
+                    </div>
+                    <h2>{d.data.baslik}</h2>
+                    <p>{d.data.ozet}</p>
+                  </div>
+                  <Icon name="arrow" class="go" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </div>
+  </section>
+</Base>
+
+<style>
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 28px;
+  }
+  .filters button {
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.88rem;
+  }
+  .filters button.on {
+    background: var(--text);
+    color: var(--bg);
+  }
+  .news-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 14px;
+  }
+  .item {
+    display: grid;
+    grid-template-columns: 84px 1fr auto;
+    gap: 24px;
+    align-items: center;
+    padding: 22px 24px;
+    border-radius: var(--radius);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    text-decoration: none;
+    color: inherit;
+    transition:
+      border-color 0.2s,
+      transform 0.2s;
+  }
+  .item:hover {
+    border-color: var(--accent);
+    transform: translateX(4px);
+  }
+  time {
+    display: grid;
+    text-align: center;
+    padding: 10px 0;
+    border-radius: 14px;
+    background: var(--surface-2);
+  }
+  .day {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .my {
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .tags {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  h2 {
+    font-size: 1.25rem;
+    margin: 0 0 4px;
+  }
+  .item p {
+    margin: 0;
+    color: var(--muted);
+  }
+  .item :global(.go) {
+    color: var(--accent);
+  }
+  @media (max-width: 600px) {
+    .item {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    time {
+      display: flex;
+      gap: 8px;
+      align-items: baseline;
+      background: none;
+      padding: 0;
+      text-align: left;
+    }
+    .day {
+      font-size: 1rem;
+    }
+    .item :global(.go) {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const btns = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  btns.forEach((b) =>
+    b.addEventListener('click', () => {
+      btns.forEach((x) => x.classList.toggle('on', x === b));
+      document.querySelectorAll<HTMLElement>('[data-kat]').forEach((li) => {
+        li.hidden = !!b.dataset.filter && li.dataset.kat !== b.dataset.filter;
+      });
+    }),
+  );
+</script>

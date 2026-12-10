@@ -1,0 +1,520 @@
+---
+import Base from '../layouts/Base.astro';
+import Starfield from '../components/Starfield.astro';
+import HeroArt from '../components/HeroArt.astro';
+import Countdown from '../components/Countdown.astro';
+import GemCycle from '../components/GemCycle.astro';
+import GorevRotasi from '../components/GorevRotasi.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../config/site';
+import { atolyeler } from '../data/atolyeler';
+import { program, etkinlikSayisi } from '../data/program';
+import { paydaslar, iller } from '../data/paydaslar';
+import { duyurulariGetir, trTarih } from '../lib/utils';
+
+const duyurular = (await duyurulariGetir()).slice(0, 3);
+const istatistik = [
+  { n: '5', l: 'gün' },
+  { n: String(etkinlikSayisi), l: 'etkinlik' },
+  { n: '30', l: 'katılımcı' },
+  { n: String(iller.length), l: 'il' },
+  { n: String(paydaslar.length), l: 'paydaş kurum' },
+];
+const nedenler = [
+  {
+    ikon: 'school',
+    b: 'Fırsat eşitliği',
+    m: 'Depremden etkilenen illerdeki lise öğrencilerini üniversite laboratuvarları, uzmanlar ve uzay kurumlarıyla buluşturuyoruz.',
+  },
+  {
+    ikon: 'cycle',
+    b: 'Yaparak, deneyerek',
+    m: 'Her atölyede öğrenciler bir model kurar, sınar ve geliştirir. Dinleyici değil, tasarımcı ve araştırmacıdırlar.',
+  },
+  {
+    ikon: 'users',
+    b: 'Bilim insanlarıyla yan yana',
+    m: 'Mühendisler, astronomlar ve eğitimcilerle aynı masada çalışmak; bilimin bir meslek ve yaşam biçimi olduğunu görmek.',
+  },
+];
+---
+
+<Base>
+  <!-- KAHRAMAN -->
+  <section class="hero space">
+    <Starfield />
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">
+          {site.tubitak.destekleniyor ? 'TÜBİTAK 4004 Bilim Okulu' : 'Uzay Teknolojileri Bilim Okulu'}
+        </span>
+        <h1>
+          Uzayı <span class="grad">modelle</span>,<br />geleceği tasarla.
+        </h1>
+        <p class="lead">
+          Lise öğrencileri için beş günlük bir uzay teknolojileri yolculuğu: 3B tasarım, roket simülasyonu, model
+          roket fırlatma, uydu teknolojileri, gökyüzü gözlemi ve rover kodlama.
+        </p>
+        <ul class="meta">
+          <li><Icon name="calendar" size={18} /> 6–10 Eylül 2027</li>
+          <li><Icon name="pin" size={18} /> Düzce · Ankara</li>
+          <li><Icon name="users" size={18} /> 24 öğrenci · 6 öğretmen</li>
+        </ul>
+        <div class="actions">
+          <a href="/program/" class="btn btn-primary">Programı incele <Icon name="arrow" /></a>
+          <a href="/basvuru/" class="btn btn-ghost-dark">Başvuru bilgileri</a>
+        </div>
+        <Countdown />
+      </div>
+      <HeroArt />
+    </div>
+  </section>
+
+  <!-- İSTATİSTİK -->
+  <section class="stats-wrap">
+    <div class="wrap">
+      <ul class="stats card">
+        {
+          istatistik.map((s) => (
+            <li>
+              <strong>{s.n}</strong>
+              <span>{s.l}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- NEDEN -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Proje</span>
+        <h2>Uzay teknolojilerini erişilebilir kılmak</h2>
+        <p class="lead">
+          Karmaşık mühendislik süreçlerini adım adım deneyimlenebilir hâle getiren, model tabanlı bir STEAM bilim okulu.
+        </p>
+      </div>
+      <div class="grid grid-3">
+        {
+          nedenler.map((n, i) => (
+            <article class="card reveal" style={`transition-delay:${i * 90}ms`}>
+              <div class="icon-tile">
+                <Icon name={n.ikon} />
+              </div>
+              <h3>{n.b}</h3>
+              <p>{n.m}</p>
+            </article>
+          ))
+        }
+      </div>
+      <p class="more reveal"><a href="/hakkinda/">Projenin amacı ve hedefleri <Icon name="arrow" size={16} /></a></p>
+    </div>
+  </section>
+
+  <!-- GEM -->
+  <section class="section alt">
+    <div class="wrap">
+      <div class="section-head center reveal">
+        <span class="eyebrow">Yöntem</span>
+        <h2>Her atölyenin kalbinde GEM döngüsü</h2>
+        <p class="lead" style="margin-inline:auto">
+          Oluştur, değerlendir, revize et. Gerçek mühendisler de böyle çalışır.
+        </p>
+      </div>
+      <div class="reveal"><GemCycle /></div>
+    </div>
+  </section>
+
+  <!-- ATÖLYELER -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Atölyeler</span>
+        <h2>Altı görev, tek ekip</h2>
+      </div>
+      <div class="grid grid-3">
+        {
+          atolyeler.map((a, i) => (
+            <a href={`/atolyeler/#${a.id}`} class="card mod reveal" style={`transition-delay:${(i % 3) * 90}ms`}>
+              <div class="icon-tile">
+                <Icon name={a.ikon} />
+              </div>
+              <h3>{a.baslik}</h3>
+              <p>{a.kisa}</p>
+              <span class="chip">{a.gun.map((g) => `${g}. gün`).join(' · ')}</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ROTA -->
+  <section class="section alt">
+    <div class="wrap">
+      <div class="section-head center reveal">
+        <span class="eyebrow">Görev rotası</span>
+        <h2>Dokuz ilden yörüngeye</h2>
+        <p class="lead" style="margin-inline:auto">
+          Öğrenciler ilk üç gün Düzce'de tasarlayıp üretir; son iki gün Ankara'da uydu, gökyüzü ve rover görevlerini
+          tamamlar.
+        </p>
+      </div>
+      <GorevRotasi />
+    </div>
+  </section>
+
+  <!-- PROGRAM ÖZETİ -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Program</span>
+        <h2>Beş gün, beş görev</h2>
+      </div>
+      <ol class="days">
+        {
+          program.map((g, i) => (
+            <li class="day reveal" style={`transition-delay:${i * 70}ms`}>
+              <a href={`/program/#gun-${g.gun}`}>
+                <span class="dnum">{String(g.gun).padStart(2, '0')}</span>
+                <span class="ddate">
+                  {g.tarih} · {g.haftaGunu}
+                </span>
+                <strong>{g.tema}</strong>
+                <span class="dsum">{g.ozet}</span>
+                <span class="dplace">
+                  <Icon name="pin" size={14} /> {g.yer}
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- DUYURULAR -->
+  {
+    duyurular.length > 0 && (
+      <section class="section alt">
+        <div class="wrap">
+          <div class="head-row reveal">
+            <div>
+              <span class="eyebrow">Duyurular</span>
+              <h2>Son gelişmeler</h2>
+            </div>
+            <a href="/duyurular/" class="btn btn-ghost">
+              Tümü <Icon name="arrow" />
+            </a>
+          </div>
+          <div class="grid grid-3">
+            {duyurular.map((d) => (
+              <a href={`/duyurular/${d.id}/`} class="card news reveal">
+                <span class="chip cyan">{d.data.kategori}</span>
+                <h3>{d.data.baslik}</h3>
+                <p>{d.data.ozet}</p>
+                <time datetime={d.data.tarih.toISOString()}>{trTarih(d.data.tarih)}</time>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <!-- PAYDAŞLAR -->
+  <section class="section tight">
+    <div class="wrap">
+      <p class="partners-title reveal">İş birliği yapılan kurumlar</p>
+      <ul class="partners reveal">
+        {paydaslar.map((p) => <li>{p.ad}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ÇAĞRI -->
+  <section class="cta space">
+    <Starfield density={0.6} />
+    <div class="wrap cta-inner reveal">
+      <h2>Fırlatma rampasında yerini al.</h2>
+      <p class="lead">
+        Başvuru koşulları, takvim ve gerekli belgeler başvuru sayfasında. Sorularınız için bize yazabilirsiniz.
+      </p>
+      <div class="actions">
+        <a href="/basvuru/" class="btn btn-primary">Başvuru sayfası <Icon name="arrow" /></a>
+        <a href="/iletisim/" class="btn btn-ghost-dark">İletişim</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    padding-block: clamp(48px, 7vw, 96px) clamp(96px, 12vw, 150px);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 120px;
+    background: linear-gradient(180deg, transparent, var(--bg));
+    z-index: -1;
+    pointer-events: none;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: clamp(24px, 4vw, 48px);
+    align-items: center;
+  }
+  @media (max-width: 900px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+    }
+    .hero-grid :global(.hero-art) {
+      max-width: 380px;
+      order: -1;
+      margin-bottom: -20px;
+    }
+  }
+  .grad {
+    background: linear-gradient(90deg, #ffb489, #ff7a3d 40%, #a48bff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .meta {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 28px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+    color: var(--space-text);
+    font-size: 0.98rem;
+  }
+  .meta li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .meta :global(svg) {
+    color: #ffb08a;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+
+  .stats-wrap {
+    margin-top: -56px;
+    position: relative;
+    z-index: 2;
+  }
+  .stats {
+    list-style: none;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    padding: 22px 12px;
+  }
+  .stats li {
+    text-align: center;
+    border-right: 1px solid var(--line);
+    padding: 4px 8px;
+  }
+  .stats li:last-child {
+    border: 0;
+  }
+  .stats strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    line-height: 1.1;
+    color: var(--accent-ink);
+  }
+  .stats span {
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+  @media (max-width: 640px) {
+    .stats {
+      grid-template-columns: repeat(3, 1fr);
+      row-gap: 18px;
+    }
+    .stats li:nth-child(3) {
+      border: 0;
+    }
+  }
+
+  .more {
+    margin-top: 28px;
+  }
+  .more a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+  }
+
+  .mod {
+    text-decoration: none;
+    color: inherit;
+    transition:
+      transform 0.25s,
+      border-color 0.25s;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .mod p {
+    color: var(--muted);
+    flex: 1;
+  }
+  .mod:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+  }
+
+  .days {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+  }
+  @media (max-width: 1000px) {
+    .days {
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+    }
+  }
+  .day a {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 22px;
+    border-radius: var(--radius);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    text-decoration: none;
+    color: inherit;
+    position: relative;
+    overflow: hidden;
+    transition:
+      transform 0.25s,
+      border-color 0.25s;
+  }
+  .day a:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+  }
+  .dnum {
+    font-family: var(--font-display);
+    font-size: 2.6rem;
+    font-weight: 700;
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--accent);
+  }
+  .ddate {
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  .day strong {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+  }
+  .dsum {
+    color: var(--muted);
+    font-size: 0.93rem;
+    flex: 1;
+  }
+  .dplace {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    font-size: 0.82rem;
+    color: var(--cyan);
+    font-weight: 550;
+  }
+
+  .head-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 36px;
+  }
+  .head-row h2 {
+    margin: 0;
+  }
+  .news {
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .news h3 {
+    margin: 6px 0 0;
+  }
+  .news p {
+    color: var(--muted);
+    flex: 1;
+  }
+  .news time {
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .news:hover h3 {
+    color: var(--accent-ink);
+  }
+
+  .partners-title {
+    text-align: center;
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 22px;
+  }
+  .partners {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px 34px;
+  }
+  .partners li {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: var(--muted);
+  }
+
+  .cta {
+    padding-block: clamp(72px, 10vw, 120px);
+    text-align: center;
+  }
+  .cta-inner {
+    display: grid;
+    justify-items: center;
+  }
+  .cta h2 {
+    font-size: clamp(2rem, 5vw, 3.4rem);
+  }
+  .cta .actions {
+    justify-content: center;
+    margin: 12px 0 0;
+  }
+</style>

@@ -1,0 +1,105 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { ekip } from '../data/ekip';
+import { basHarfler } from '../lib/utils';
+---
+
+<Base title="Proje Ekibi" description="STEAMTECH LAB yürütücü, uzman, eğitmen ve rehber kadrosu.">
+  <PageHero
+    eyebrow="Ekip"
+    title="Mühendisler, bilim insanları ve eğitimciler"
+    lead="Fen eğitimi, makine ve mekatronik mühendisliği, uydu sistemleri, astronomi ve ölçme-değerlendirme alanlarından bir araya gelen bir kadro."
+  />
+
+  <section class="section">
+    <div class="wrap">
+      {
+        ekip.map((g) => (
+          <div class="group">
+            <h2 class="gtitle reveal">{g.grup}</h2>
+            <ul class="people">
+              {g.uyeler.map((u, i) => (
+                <li class="person card reveal" style={`transition-delay:${(i % 4) * 60}ms`}>
+                  {u.foto ? (
+                    <img src={`/ekip/${u.foto}`} alt="" width="72" height="72" loading="lazy" class="avatar" />
+                  ) : (
+                    <span class="avatar" aria-hidden="true">
+                      {basHarfler(u.ad)}
+                    </span>
+                  )}
+                  <div>
+                    <h3>
+                      {u.unvan && <span class="unvan">{u.unvan} </span>}
+                      {u.ad}
+                    </h3>
+                    <p class="rol">{u.rol}</p>
+                    {u.kurum && <p class="kurum">{u.kurum}</p>}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+</Base>
+
+<style>
+  .group + .group {
+    margin-top: clamp(48px, 7vw, 80px);
+  }
+  .gtitle {
+    font-size: 0.85rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent-ink);
+    margin-bottom: 20px;
+  }
+  .people {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    gap: 16px;
+  }
+  .person {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    padding: 18px 20px;
+  }
+  .avatar {
+    flex: none;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: #fff;
+    background: linear-gradient(135deg, var(--accent), var(--violet));
+  }
+  h3 {
+    font-size: 1.05rem;
+    margin: 0;
+  }
+  .unvan {
+    font-weight: 500;
+    color: var(--muted);
+  }
+  .rol {
+    margin: 4px 0 0;
+    font-size: 0.93rem;
+  }
+  .kurum {
+    margin: 2px 0 0;
+    font-size: 0.85rem;
+    color: var(--cyan);
+  }
+</style>

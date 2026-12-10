@@ -1,0 +1,202 @@
+---
+import { nav } from '../config/site';
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+
+const path = Astro.url.pathname;
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+
+<header class="site-header" data-header>
+  <div class="wrap bar">
+    <a href="/" class="brand" aria-label="STEAMTECH LAB ana sayfa"><Logo /></a>
+
+    <nav class="nav" id="site-nav" aria-label="Ana menü">
+      <ul>
+        {
+          nav.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class:list={['nav-link', { active: isActive(item.href), cta: 'vurgu' in item && item.vurgu }]}
+                aria-current={isActive(item.href) ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="tools">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Açık/koyu tema">
+        <Icon name="moon" size={20} class="i-moon" />
+        <Icon name="sun" size={20} class="i-sun" />
+      </button>
+      <button class="icon-btn menu-btn" type="button" aria-controls="site-nav" aria-expanded="false" data-menu>
+        <span class="sr-only">Menü</span>
+        <Icon name="menu" size={22} class="i-open" />
+        <Icon name="close" size={22} class="i-close" />
+      </button>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: color-mix(in srgb, var(--bg) 78%, transparent);
+    backdrop-filter: saturate(160%) blur(14px);
+    -webkit-backdrop-filter: saturate(160%) blur(14px);
+    border-bottom: 1px solid transparent;
+    transition:
+      border-color 0.3s,
+      background 0.3s;
+  }
+  .site-header.scrolled {
+    border-bottom-color: var(--line);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 68px;
+  }
+  .brand {
+    color: var(--text);
+    text-decoration: none;
+    flex: none;
+  }
+  .nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 2px;
+    align-items: center;
+  }
+  .nav-link {
+    display: block;
+    padding: 8px 11px;
+    border-radius: 999px;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.93rem;
+    font-weight: 550;
+    transition:
+      color 0.2s,
+      background 0.2s;
+  }
+  .nav-link:hover {
+    color: var(--text);
+    background: var(--surface-2);
+  }
+  .nav-link.active {
+    color: var(--text);
+    background: var(--surface-2);
+  }
+  .nav-link.cta {
+    background: var(--accent);
+    color: #fff;
+    margin-left: 6px;
+    padding-inline: 16px;
+  }
+  .tools {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  .icon-btn {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+  }
+  .icon-btn :global(svg) {
+    grid-area: 1 / 1;
+  }
+  :global(:root[data-theme='dark']) .icon-btn :global(.i-moon),
+  :global(:root:not([data-theme='dark'])) .icon-btn :global(.i-sun) {
+    display: none;
+  }
+  .menu-btn {
+    display: none;
+  }
+  .menu-btn :global(.i-close) {
+    display: none;
+  }
+  .menu-btn[aria-expanded='true'] :global(.i-close) {
+    display: block;
+  }
+  .menu-btn[aria-expanded='true'] :global(.i-open) {
+    display: none;
+  }
+
+  @media (max-width: 1100px) {
+    .menu-btn {
+      display: grid;
+    }
+    .nav {
+      position: fixed;
+      inset: 68px 0 auto 0;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+      padding: 12px var(--gutter) 24px;
+      display: none;
+      max-height: calc(100dvh - 68px);
+      overflow-y: auto;
+    }
+    .nav.open {
+      display: block;
+    }
+    .nav ul {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 4px;
+    }
+    .nav-link {
+      padding: 12px 14px;
+      font-size: 1.05rem;
+      border-radius: 12px;
+    }
+    .nav-link.cta {
+      margin: 8px 0 0;
+      text-align: center;
+    }
+  }
+</style>
+
+<script>
+  const header = document.querySelector('[data-header]');
+  const onScroll = () => header?.classList.toggle('scrolled', window.scrollY > 8);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  const btn = document.querySelector<HTMLButtonElement>('[data-menu]');
+  const navEl = document.getElementById('site-nav');
+  btn?.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') !== 'true';
+    btn.setAttribute('aria-expanded', String(open));
+    navEl?.classList.toggle('open', open);
+  });
+
+  document.querySelector('[data-theme-toggle]')?.addEventListener('click', () => {
+    const root = document.documentElement;
+    const current =
+      root.dataset.theme ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    const next = current === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try {
+      localStorage.setItem('tema', next);
+    } catch {}
+  });
+</script>
